@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Petko's Roofing Co. Inc | Professional Roofing Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+
+      --red:#d62828;
+
+      --black:#0f0f10;
+
+      --dark:#1b1b1d;
+
+      --gray:#2b2b2e;
+
+      --light:#f5f5f5;
+
+      --text:#d9d9d9;
+
+    }
+
+    *{
+
+      margin:0;
+
+      padding:0;
+
+      box-sizing:border-box;
+
+    }
+
+    html{
+
+      scroll-behavior:smooth;
+
+    }
+
+    body{
+
+      font-family:'Inter',sans-serif;
+
+      background:var(--black);
+
+      color:white;
+
+      line-height:1.6;
+
+    }
+
+    a{
+
+      text-decoration:none;
+
+      color:inherit;
+
+    }
+
+    .container{
+
+      width:min(1200px,90%);
+
+      margin:auto;
+
+    }
+
+    /* NAVBAR */
+
+    nav{
+
+      position:fixed;
+
+      top:0;
+
+      width:100%;
+
+      z-index:1000;
+
+      background:rgba(15,15,16,0.92);
+
+      backdrop-filter:blur(8px);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .nav-inner{
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      padding:1rem 0;
+
+    }
+
+    .logo{
+
+      font-size:1.3rem;
+
+      font-weight:800;
+
+      color:white;
+
+    }
+
+    .logo span{
+
+      color:var(--red);
+
+    }
+
+    .nav-links{
+
+      display:flex;
+
+      gap:2rem;
+
+      align-items:center;
+
+    }
+
+    .nav-links a{
+
+      color:#ddd;
+
+      font-weight:500;
+
+      transition:0.3s;
+
+    }
+
+    .nav-links a:hover{
+
+      color:var(--red);
+
+    }
+
+    .btn{
+
+      display:inline-block;
+
+      background:var(--red);
+
+      color:white;
+
+      padding:0.95rem 1.5rem;
+
+      border-radius:10px;
+
+      font-weight:700;
+
+      transition:0.3s;
+
+    }
+
+    .btn:hover{
+
+      transform:translateY(-2px);
+
+      background:#ef233c;
+
+    }
+
+    /* HERO */
+
+    .hero{
+
+      min-height:100vh;
+
+      display:flex;
+
+      align-items:center;
+
+      background:
+
+        linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.78)),
+
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat;
+
+    }
+
+    .hero-content{
+
+      max-width:700px;
+
+      padding-top:80px;
+
+    }
+
+    .hero h1{
+
+      font-size:clamp(2.8rem,7vw,5rem);
+
+      line-height:1.05;
+
+      font-weight:800;
+
+      margin-bottom:1.5rem;
+
+    }
+
+    .hero h1 span{
+
+      color:var(--red);
+
+    }
+
+    .hero p{
+
+      font-size:1.15rem;
+
+      color:#d0d0d0;
+
+      margin-bottom:2rem;
+
+      max-width:620px;
+
+    }
+
+    .hero-buttons{
+
+      display:flex;
+
+      flex-wrap:wrap;
+
+      gap:1rem;
+
+    }
+
+    .secondary-btn{
+
+      border:1px solid rgba(255,255,255,0.2);
+
+      background:transparent;
+
+    }
+
+    .secondary-btn:hover{
+
+      border-color:var(--red);
+
+      background:rgba(255,255,255,0.04);
+
+    }
+
+    /* SECTIONS */
+
+    section{
+
+      padding:6rem 0;
+
+    }
+
+    .section-title{
+
+      text-align:center;
+
+      margin-bottom:3rem;
+
+    }
+
+    .section-title h2{
+
+      font-size:2.5rem;
+
+      font-weight:800;
+
+      margin-bottom:1rem;
+
+    }
+
+    .section-title p{
+
+      color:#b8b8b8;
+
+      max-width:700px;
+
+      margin:auto;
+
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+      gap:1.5rem;
+
+    }
+
+    .card{
+
+      background:var(--dark);
+
+      border:1px solid rgba(255,255,255,0.06);
+
+      border-radius:18px;
+
+      padding:2rem;
+
+      transition:0.3s;
+
+    }
+
+    .card:hover{
+
+      transform:translateY(-5px);
+
+      border-color:rgba(214,40,40,0.5);
+
+    }
+
+    .card-icon{
+
+      width:60px;
+
+      height:60px;
+
+      background:rgba(214,40,40,0.15);
+
+      color:var(--red);
+
+      border-radius:14px;
+
+      display:flex;
+
+      align-items:center;
+
+      justify-content:center;
+
+      font-size:1.4rem;
+
+      margin-bottom:1.5rem;
+
+      font-weight:700;
+
+    }
+
+    .card h3{
+
+      margin-bottom:1rem;
+
+      font-size:1.4rem;
+
+    }
+
+    .card p{
+
+      color:#bcbcbc;
+
+    }
+
+    /* ABOUT */
+
+    .about{
+
+      background:var(--dark);
+
+    }
+
+    .about-grid{
+
+      display:grid;
+
+      grid-template-columns:1fr 1fr;
+
+      gap:3rem;
+
+      align-items:center;
+
+    }
+
+    .about-image img{
+
+      width:100%;
+
+      border-radius:20px;
+
+      object-fit:cover;
+
+      min-height:400px;
+
+    }
+
+    .about-content h2{
+
+      font-size:2.5rem;
+
+      margin-bottom:1.5rem;
+
+    }
+
+    .about-content p{
+
+      color:#c4c4c4;
+
+      margin-bottom:1rem;
+
+    }
+
+    .stats{
+
+      display:grid;
+
+      grid-template-columns:repeat(3,1fr);
+
+      gap:1rem;
+
+      margin-top:2rem;
+
+    }
+
+    .stat{
+
+      background:var(--gray);
+
+      padding:1.2rem;
+
+      border-radius:14px;
+
+      text-align:center;
+
+    }
+
+    .stat h3{
+
+      color:var(--red);
+
+      font-size:1.8rem;
+
+    }
+
+    /* REVIEWS */
+
+    .reviews-grid{
+
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+      gap:1.5rem;
+
+    }
+
+    .review{
+
+      background:var(--dark);
+
+      padding:2rem;
+
+      border-radius:18px;
+
+      border:1px solid rgba(255,255,255,0.05);
+
+    }
+
+    .stars{
+
+      color:#ffb703;
+
+      margin-bottom:1rem;
+
+      font-size:1.1rem;
+
+    }
+
+    .review p{
+
+      color:#c9c9c9;
+
+      margin-bottom:1rem;
+
+    }
+
+    .review h4{
+
+      color:white;
+
+    }
+
+    /* SERVICE AREAS */
+
+    .areas{
+
+      background:var(--dark);
+
+    }
+
+    .areas-grid{
+
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+      gap:1rem;
+
+      margin-top:2rem;
+
+    }
+
+    .area{
+
+      background:var(--gray);
+
+      padding:1rem;
+
+      border-radius:12px;
+
+      text-align:center;
+
+      font-weight:600;
+
+    }
+
+    /* CONTACT */
+
+    .contact-wrapper{
+
+      display:grid;
+
+      grid-template-columns:1fr 1fr;
+
+      gap:3rem;
+
+      align-items:start;
+
+    }
+
+    .contact-info h2{
+
+      font-size:2.5rem;
+
+      margin-bottom:1rem;
+
+    }
+
+    .contact-info p{
+
+      color:#c3c3c3;
+
+      margin-bottom:2rem;
+
+    }
+
+    .contact-item{
+
+      margin-bottom:1.5rem;
+
+    }
+
+    .contact-item strong{
+
+      display:block;
+
+      margin-bottom:0.3rem;
+
+      color:white;
+
+    }
+
+    form{
+
+      background:var(--dark);
+
+      padding:2rem;
+
+      border-radius:20px;
+
+      border:1px solid rgba(255,255,255,0.05);
+
+    }
+
+    .form-group{
+
+      margin-bottom:1.2rem;
+
+    }
+
+    input,
+
+    textarea{
+
+      width:100%;
+
+      padding:1rem;
+
+      border:none;
+
+      border-radius:12px;
+
+      background:var(--gray);
+
+      color:white;
+
+      font-size:1rem;
+
+    }
+
+    textarea{
+
+      min-height:140px;
+
+      resize:vertical;
+
+    }
+
+    input:focus,
+
+    textarea:focus{
+
+      outline:2px solid var(--red);
+
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      padding:2rem 0;
+
+      border-top:1px solid rgba(255,255,255,0.06);
+
+      text-align:center;
+
+      color:#a9a9a9;
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .about-grid,
+
+      .contact-wrapper{
+
+        grid-template-columns:1fr;
+
+      }
+
+      .nav-links{
+
+        display:none;
+
+      }
+
+      .hero{
+
+        text-align:center;
+
+      }
+
+      .hero-buttons{
+
+        justify-content:center;
+
+      }
+
+      .stats{
+
+        grid-template-columns:1fr;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="container nav-inner">
+
+      <div class="logo">
+
+        Petko's <span>Roofing</span>
+
+      </div>
+
+      <div class="nav-links">
+
+        <a href="#services">Services</a>
+
+        <a href="#about">About</a>
+
+        <a href="#reviews">Reviews</a>
+
+        <a href="#areas">Service Areas</a>
+
+        <a href="#contact">Contact</a>
+
+        <a href="#contact" class="btn">Free Inspection</a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <h1>
+
+        Reliable Roofing Done <span>Right The First Time</span>
+
+      </h1>
+
+      <p>
+
+        Petko's Roofing Co. Inc specializes in professional roof repair,
+
+        roof replacement, inspections, storm damage restoration,
+
+        and flat roofing systems with dependable craftsmanship you can trust.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#contact" class="btn">
+
+          Get a Free Roof Inspection
+
+        </a>
+
+        <a href="#services" class="btn secondary-btn">
+
+          View Services
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Professional Roofing Services</h2>
+
+        <p>
+
+          High-quality roofing solutions for residential and commercial properties.
+
+        </p>
+
+      </div>
+
+      <div class="services-grid">
+
+        <div class="card">
+
+          <div class="card-icon">01</div>
+
+          <h3>Roof Repair</h3>
+
+          <p>
+
+            Fast and dependable roof repairs for leaks, storm damage,
+
+            flashing issues, and aging roofing systems.
+
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-icon">02</div>
+
+          <h3>Roof Replacement</h3>
+
+          <p>
+
+            Complete tear-offs and full roof replacements using durable,
+
+            weather-resistant materials built to last.
+
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-icon">03</div>
+
+          <h3>Roof Inspections</h3>
+
+          <p>
+
+            Thorough inspections for homeowners, businesses,
+
+            insurance claims, and preventative maintenance.
+
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-icon">04</div>
+
+          <h3>Flat Roofing</h3>
+
+          <p>
+
+            Specialized flat roof coatings, repairs,
+
+            maintenance, and commercial roofing solutions.
+
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-icon">05</div>
+
+          <h3>Storm Damage</h3>
+
+          <p>
+
+            Hail and storm damage assessments with fast response
+
+            times to protect your property.
+
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-icon">06</div>
+
+          <h3>Gutter Services</h3>
+
+          <p>
+
+            Gutter installation, cleaning, and maintenance
+
+            to improve drainage and protect your roof.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="container">
+
+      <div class="about-grid">
+
+        <div class="about-image">
+
+          <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?q=80&w=1200&auto=format&fit=crop" alt="Roofing crew">
+
+        </div>
+
+        <div class="about-content">
+
+          <h2>Trusted Roofing Professionals</h2>
+
+          <p>
+
+            Petko's Roofing Co. Inc is known for dependable roofing services,
+
+            quality workmanship, and professional customer care.
+
+          </p>
+
+          <p>
+
+            From flat roofing systems and roof repairs to complete reroofs
+
+            and inspections, our team is committed to protecting homes and businesses
+
+            with durable roofing solutions.
+
+          </p>
+
+          <p>
+
+            We take pride in delivering honest service,
+
+            reliable communication, and roofing work built to withstand the elements.
+
+          </p>
+
+          <div class="stats">
+
+            <div class="stat">
+
+              <h3>20+</h3>
+
+              <p>Years Experience</p>
+
+            </div>
+
+            <div class="stat">
+
+              <h3>500+</h3>
+
+              <p>Projects Completed</p>
+
+            </div>
+
+            <div class="stat">
+
+              <h3>100%</h3>
+
+              <p>Committed Service</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- REVIEWS -->
+
+  <section id="reviews">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>What Customers Say</h2>
+
+        <p>
+
+          Trusted by homeowners and businesses for quality roofing work.
+
+        </p>
+
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+
+            “Professional crew, excellent communication,
+
+            and the roof looks amazing. Highly recommend.”
+
+          </p>
+
+          <h4>- Residential Client</h4>
+
+        </div>
+
+        <div class="review">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+
+            “Quick response after storm damage and very fair pricing.
+
+            Great experience from start to finish.”
+
+          </p>
+
+          <h4>- Homeowner</h4>
+
+        </div>
+
+        <div class="review">
+
+          <div class="stars">★★★★★</div>
+
+          <p>
+
+            “Reliable roofing company that showed up on time
+
+            and completed everything exactly as promised.”
+
+          </p>
+
+          <h4>- Commercial Client</h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICE AREAS -->
+
+  <section class="areas" id="areas">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Service Areas</h2>
+
+        <p>
+
+          Proudly serving homeowners and businesses throughout the surrounding region.
+
+        </p>
+
+      </div>
+
+      <div class="areas-grid">
+
+        <div class="area">Local Residential Roofing</div>
+
+        <div class="area">Commercial Roofing</div>
+
+        <div class="area">Storm Damage Repair</div>
+
+        <div class="area">Flat Roof Services</div>
+
+        <div class="area">Roof Maintenance</div>
+
+        <div class="area">Gutter Installation</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="contact-wrapper">
+
+        <div class="contact-info">
+
+          <h2>Schedule Your Free Roof Inspection</h2>
+
+          <p>
+
+            Contact Petko's Roofing Co. Inc today to discuss your roofing project,
+
+            inspection, repair, or replacement needs.
+
+          </p>
+
+          <div class="contact-item">
+
+            <strong>Business Hours</strong>
+
+            Monday - Friday | 8:00 AM - 4:30 PM
+
+          </div>
+
+          <div class="contact-item">
+
+            <strong>Services Offered</strong>
+
+            Roof Repair, Roof Replacement, Flat Roofing,
+
+            Inspections, Gutters, Storm Damage Repair
+
+          </div>
+
+          <div class="contact-item">
+
+            <strong>Company</strong>
+
+            Petko's Roofing Co. Inc
+
+          </div>
+
+        </div>
+
+        <form>
+
+          <div class="form-group">
+
+            <input type="text" placeholder="Full Name" required>
+
+          </div>
+
+          <div class="form-group">
+
+            <input type="email" placeholder="Email Address" required>
+
+          </div>
+
+          <div class="form-group">
+
+            <input type="tel" placeholder="Phone Number" required>
+
+          </div>
+
+          <div class="form-group">
+
+            <textarea placeholder="Tell us about your roofing project..."></textarea>
+
+          </div>
+
+          <button type="submit" class="btn" style="border:none; cursor:pointer; width:100%;">
+
+            Get a Free Roof Inspection
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      © 2026 Petko's Roofing Co. Inc — Professional Roofing Services
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
